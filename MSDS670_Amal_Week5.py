@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """
 # Amal Michael MSDS 670 Week 5-6 Matplotlib Project
-# Feb 15 2026
+# Ver 1.0 Feb 15 2026
+# Ver 1.1 Feb 21 2026
 
 """
 # %%
@@ -14,6 +15,16 @@ import matplotlib.pyplot as plt
 
 # Load the dataset
 df = pd.read_csv('Lab Results.csv')
+
+clean_names = {
+    'C. trachomatis and N. gonorrhoeae rRNA Panel PCR': 'CT/NG Panel (PCR)',
+    'Hearing assessment - Routine (Pure tone audiometry)': 'Routine Audiometry (PTA)',
+    'High-sensitivity fecal occult blood test': 'Fecal Occult Blood (hs)',
+    'Chlamydia trachomatis Ag, ELISA': 'CT Antigen (ELISA)'
+}
+
+df['Test_Name'] = df['Test_Name'].replace(clean_names)
+
 
 # Get the frequency of tests
 test_counts = df['Test_Name'].value_counts().head(10).sort_values(ascending=True)
@@ -27,8 +38,8 @@ bars = ax.barh(test_counts.index, test_counts.values, color='teal', edgecolor='b
 # Add labels and styling
 ax.set_title('Top 10 Most Frequently Ordered Lab Tests', fontsize=16, fontweight='bold')
 ax.set_xlabel('Count', fontsize=12)
-ax.set_ylabel('Test Name', fontsize=12)
-ax.grid(axis='x', linestyle='--', alpha=0.6)
+# ax.set_ylabel('Test Name', fontsize=12)
+ax.grid(False)
 
 # Adding the counts to the end of the bars
 for bar in bars:
@@ -53,6 +64,15 @@ print("Top 10 Most Frequently Ordered Lab Tests plotted")
 file_path = 'Lab Results.csv'
 df = pd.read_csv(file_path)
 
+clean_names = {
+    'C. trachomatis and N. gonorrhoeae rRNA Panel PCR': 'CT/NG Panel (PCR)',
+    'Hearing assessment - Routine (Pure tone audiometry)': 'Routine Audiometry (PTA)',
+    'High-sensitivity fecal occult blood test': 'Fecal Occult Blood (hs)',
+    'Chlamydia trachomatis Ag, ELISA': 'CT Antigen (ELISA)'
+}
+
+df['Test_Name'] = df['Test_Name'].replace(clean_names)
+
 # Preprocess dates
 df['Date_Collected'] = pd.to_datetime(df['Date_Collected'])
 df['Year'] = df['Date_Collected'].dt.year
@@ -71,13 +91,18 @@ for test in top_5_tests:
 
 # Customizing the axes
 ax.set_title('Yearly Trends for Top 5 Most Frequent Tests', fontsize=16, fontweight='bold')
-ax.set_xlabel('Year', fontsize=12)
 ax.set_ylabel('Total Tests Ordered', fontsize=12)
-ax.grid(True, linestyle='--', alpha=0.6)
+ax.grid(False)
 ax.xaxis.set_major_locator(plt.MaxNLocator(integer=True))
 
 # Add Legend
-ax.legend(title="Test Name", loc='upper left', bbox_to_anchor=(1, 1))
+ax.legend(
+    title="Test Name", 
+    loc='upper right',       # Anchors the legend to the top right corner
+    fontsize='small',        # Controls the size of the labels
+    title_fontsize='medium',  # Controls the size of the legend title
+    frameon=False  # This removes the border box
+)
 
 # Finalize layout
 fig.tight_layout()
@@ -94,6 +119,16 @@ print("Yearly Trends for Top 5 Most Frequent Tests plotted")
 
 # Load data
 df = pd.read_csv('Lab Results.csv')
+
+clean_names = {
+    'C. trachomatis and N. gonorrhoeae rRNA Panel PCR': 'CT/NG Panel (PCR)',
+    'Hearing assessment - Routine (Pure tone audiometry)': 'Routine Audiometry (PTA)',
+    'High-sensitivity fecal occult blood test': 'Fecal Occult Blood (hs)',
+    'Chlamydia trachomatis Ag, ELISA': 'CT Antigen (ELISA)'
+}
+
+df['Test_Name'] = df['Test_Name'].replace(clean_names)
+
 
 # Preprocess dates and calculate Turnaround Time (TAT)
 df['Date_Collected'] = pd.to_datetime(df['Date_Collected'])
@@ -115,7 +150,7 @@ fig, ax1 = plt.subplots(figsize=(14, 8))
 # 1. Bar chart for Frequency
 color_bar = 'steelblue'
 bars = ax1.bar(top_stats['Test_Name'], top_stats['Frequency'], color=color_bar, alpha=0.7, label='Frequency of Orders')
-ax1.set_xlabel('Lab Test Name', fontsize=12)
+# ax1.set_xlabel('Lab Test Name', fontsize=12)
 ax1.set_ylabel('Number of Orders (Frequency)', color=color_bar, fontsize=12)
 ax1.tick_params(axis='y', labelcolor=color_bar)
 ax1.set_xticklabels(top_stats['Test_Name'], rotation=45, ha='right')
